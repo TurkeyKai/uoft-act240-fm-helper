@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uoft-act240-fm-helper"
+version = "1.0.0"
+description = "UofT ACT240 & SOA Exam FM study helper: interest rate conversions, level/increasing annuities, loan & bond amortization schedules, IRR/NPV, and practice problem generator."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Kai Teng", email = "632125398@qq.com"}]
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UofT ACT240 &amp; Exam FM Interactive Helper</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #020617; color: #e2e8f0; margin: 0; padding: 28px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.8rem; }
+    .sub { color: #94a3b8; margin-bottom: 20px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; color: #94a3b8; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; background: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 8px 10px; border-radius: 8px; }
+    .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .box { background: #1e293b; padding: 12px; border-radius: 10px; }
+    .box span { display: block; font-size: 0.78rem; color: #94a3b8; }
+    .box strong { font-size: 1.1rem; color: #fb923c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>UofT ACT240 / SOA Exam FM Calculator</h1>
+    <div class="sub">Interactive offline study helper by Kai Teng (University of Toronto)</div>
+    <section class="card">
+      <h2>1. Interest Equivalence &amp; Annuity Calculator</h2>
+      <div class="row">
+        <div><label>Effective Annual Rate i (%)</label><input id="iRate" type="number" step="0.1" value="6.0" oninput="calc()" /></div>
+        <div><label>Periods n</label><input id="nPer" type="number" step="1" value="10" oninput="calc()" /></div>
+        <div><label>Compounding m</label><input id="mFreq" type="number" step="1" value="12" oninput="calc()" /></div>
+      </div>
+      <div class="out" id="outGrid"></div>
+    </section>
+  </div>
+  <script>
+    function calc() {
+      const i = parseFloat(document.getElementById('iRate').value) / 100;
+      const n = parseInt(document.getElementById('nPer').value, 10);
+      const m = parseInt(document.getElementById('mFreq').value, 10);
+      const v = 1 / (1 + i);
+      const d = i * v;
+      const delta = Math.log(1 + i);
+      const im = m * (Math.pow(1 + i, 1 / m) - 1);
+      const a_n = (1 - Math.pow(v, n)) / i;
+      const ad_n = (1 + i) * a_n;
+      const s_n = a_n * Math.pow(1 + i, n);
+      const Ia_n = (ad_n - n * Math.pow(v, n)) / i;
+      const items = [
+        ['Discount Rate d', (d * 100).toFixed(4) + '%'],
+        ['Force of Interest δ', (delta * 100).toFixed(4) + '%'],
+        [`Nominal i^(${m})`, (im * 100).toFixed(4) + '%'],
+        [`a_${n}|i (Immediate)`, a_n.toFixed(5)],
+        [`ä_${n}|i (Due)`, ad_n.toFixed(5)],
+        [`s_${n}|i (Accumulated)`, s_n.toFixed(5)],
+        [`(Ia)_${n}|i (Increasing)`, Ia_n.toFixed(5)],
+      ];
+      document.getElementById('outGrid').innerHTML = items.map(([k, val]) => `<div class="box"><span>${k}</span><strong>${val}</strong></div>`).join('');
+    }
+    calc();
+  </script>
+</body>
+</html>
