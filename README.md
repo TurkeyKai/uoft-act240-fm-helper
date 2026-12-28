@@ -7,6 +7,8 @@
 > **Beginner-Friendly Guide (English + 中文详解)**  
 > Built for students just starting **University of Toronto ACT240 (Mathematics of Investment & Credit)** or preparing for **SOA Exam FM (Financial Mathematics)**.  
 > 专为刚入门多伦多大学 **ACT240（投资与信贷数学）** 或刚开始备考 **SOA Exam FM（金融数学）** 的同学打造的零基础分步学习与计算辅助工具。
+>
+> 📖 **Full Step-by-Step Worked Examples & BA II Plus Walkthrough | 完整手把手分步解题手册**: [docs/STEP_BY_STEP_GUIDE.md](docs/STEP_BY_STEP_GUIDE.md)
 
 ---
 
